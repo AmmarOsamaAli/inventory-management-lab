@@ -4,6 +4,7 @@ const app = express() // creates a express application
 const dotenv = require("dotenv").config() //this allows me to use my .env values in this file
 const morgan = require('morgan')
 const cors = require('cors')
+const prodcutController = require('./controllers/product.controller')
 
 
 
@@ -25,7 +26,7 @@ app.get('/test',(req,res)=>{
   res.json({message: 'App Works'})
 })
 
-
+app.use('/products', prodcutController)
 
 
 module.exports = app
